@@ -101,17 +101,30 @@ Individual models share some of these features, but few combine them. GDSTEM rea
 
 GDSTEM represents major differences in vegetation physiology, structure, and ecosystem functioning using **community types**, which play the role of plant functional types (PFTs). Each community type has its own parameter set controlling processes including photosynthesis, respiration, carbon allocation, vegetation turnover, nitrogen cycling, and water use.
 
-| Forests | Tundra, grassland, and shrubland | Managed and urban |
+| Number | Community type | Group |
 |---|---|---|
-| Boreal forest | Alpine tundra and polar desert | C3 annual crop (wheat) |
-| Temperate coniferous forest | Wet tundra | C3 nitrogen-fixing annual crop (soybean) |
-| Temperate deciduous forest | Short grassland | C4 annual crop (maize) |
-| Temperate broadleaved evergreen forest | Tall grassland | C3 perennial crop (fruit and nut trees) |
-| Tropical evergreen forest | Mediterranean shrubland | C4 perennial crop (switchgrass) |
-| Tropical deciduous forest | Xeric shrubland | Pasture |
-| | Xeric woodland | Rangeland |
-| | | Urban turf lawn |
-| | | Impervious surface |
+| 2 | Alpine tundra and polar desert | Tundra |
+| 3 | Wet tundra | Tundra |
+| 4 | Boreal forest | Forest |
+| 5 | Temperate coniferous forest | Forest |
+| 6 | Temperate deciduous forest | Forest |
+| 7 | Temperate broadleaved evergreen forest | Forest |
+| 8 | Short grassland | Grassland |
+| 9 | Tall grassland | Grassland |
+| 10 | Mediterranean shrubland | Shrubland |
+| 11 | Xeric shrubland | Shrubland |
+| 12 | Xeric woodland | Shrubland |
+| 13 | Tropical evergreen forest | Forest |
+| 14 | Tropical deciduous forest | Forest |
+| 15 | Impervious surface | Urban |
+| 16 | Urban turf lawn | Urban |
+| 17 | C3 annual crop (wheat) | Crop |
+| 18 | C3 nitrogen-fixing annual crop (soybean) | Crop |
+| 19 | C4 annual crop (maize) | Crop |
+| 20 | C3 perennial crop (fruit and nut trees) | Crop |
+| 21 | C4 perennial crop (switchgrass) | Crop |
+| 22 | Pasture | Grazing land |
+| 23 | Rangeland | Grazing land |
 
 The land-cover map distinguishes more vegetation classes than community types; many classes, such as boreal woodlands, savannas, wetlands, floodplains, and mangroves, are represented as mosaics of community types with fixed fractions.
 
