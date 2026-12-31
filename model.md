@@ -14,7 +14,7 @@ GDSTEM is a process-based terrestrial ecosystem model that simulates coupled **c
      alt="Detailed schematic of the GDSTEM model"
      class="clickable-image">
 
-*Figure 1. Schematic of GDSTEM showing the major ecosystem pools, fluxes, processes, and environmental inputs of an undisturbed stand. Disturbances are shown in Figure 3.*
+*Figure 1. Schematic of GDSTEM showing the major ecosystem pools, fluxes, processes, and environmental inputs of an undisturbed stand. DOC and DON: dissolved organic carbon and nitrogen. Disturbances are shown in Figure 3.*
 
 ---
 
@@ -45,15 +45,23 @@ GDSTEM represents an **open nitrogen cycle** based on developments introduced in
 
 Processes represented include:
 
-- Atmospheric nitrogen deposition
+- Atmospheric deposition of oxidized and reduced nitrogen
 - Symbiotic and non-symbiotic biological nitrogen fixation
-- Nitrogen fertilization
+- Ammonium and nitrate fertilization
 - Nitrogen uptake by vegetation
 - Nitrogen resorption from senescing leaves
 - Mineralization and immobilization
-- Dissolved inorganic nitrogen leaching
-- Dissolved organic nitrogen losses
-- Denitrification
+- Nitrification and denitrification
+- Emissions of nitrous oxide (N₂O), nitric oxide (NO), and dinitrogen (N₂)
+- Nitrate leaching
+- Dissolved organic nitrogen production, mineralization, and leaching
+
+Soil inorganic nitrogen is represented as **ammonium and nitrate in two soil layers**, the same layers as soil water:
+
+- **Inputs:** deposition and fertilizer enter the upper layer. Reduced deposition and ammonium fertilizer add to ammonium; oxidized deposition and nitrate fertilizer add to nitrate. Mineralization of organic nitrogen supplies ammonium in both layers.
+- **Uptake:** roots take up ammonium and nitrate from both layers.
+- **Transport:** nitrate moves with water, draining from the upper to the lower layer and leaching out of the rooting zone. Ammonium stays in its layer.
+- **Nitrification and denitrification:** nitrification converts ammonium to nitrate and denitrification converts nitrate to gases, at rates that depend on temperature and soil moisture in each layer. Nitrification releases N₂O, NO, and N₂; denitrification releases N₂O and N₂.
 
 Nitrogen availability interacts with vegetation productivity and carbon cycling, allowing nutrient limitation to influence ecosystem responses to environmental change.
 
@@ -76,7 +84,7 @@ Within each ecosystem cohort, GDSTEM links plant physiology, carbon and nitrogen
 - **Allocation** of new carbon and nitrogen among leaves, sapwood, and roots compares the marginal benefit and cost of each tissue, so growth goes where it pays most. Heartwood forms from sapwood, and seeds receive a share of new growth.
 - **Labile reserves** of carbon and nitrogen buffer the plant through months when respiration and growth exceed uptake.
 - **Turnover** of leaves, seeds, wood, and roots supplies fine litter, coarse woody debris, and soil organic matter, which **decompose** at rates that depend on temperature and soil moisture.
-- **Nitrogen** cycles through an open nitrogen cycle with inputs, internal recycling, and losses.
+- **Nitrogen** cycles through an open nitrogen cycle with inputs, internal recycling, and losses. Ammonium and nitrate are tracked separately in two soil layers.
 
 ---
 
@@ -91,7 +99,7 @@ Compared with common practice among dynamic global vegetation models, GDSTEM com
 | **Water stress** | Soil-moisture factor | Soil water and plant hydraulic conductance |
 | **Ozone** | Rarely represented | Reduces photosynthesis and nitrogen uptake |
 | **Land use** | Plant functional type tiles with little history | Cohorts with age and land-use history |
-| **Managed land** | Crops and pasture | C3 annual, C3 nitrogen-fixing annual, C4 annual, C3 perennial, and C4 perennial crops; pasture; rangeland; urban land with vegetation and turf |
+| **Managed land** | Crops and pasture | C3 annual, C3 nitrogen-fixing annual, C4 annual, C3 perennial, and C4 perennial crops; C3 and C4 pasture; rangeland; urban land with vegetation and turf |
 
 Individual models share some of these features, but few combine them. GDSTEM reads monthly climate but integrates with adaptive steps of at most one day and treats day and night separately for photosynthesis and evapotranspiration, which keeps simulations fast.
 
@@ -103,19 +111,22 @@ GDSTEM represents major differences in vegetation physiology, structure, and eco
 
 | Number | Community type | Group | Number | Community type | Group |
 |---|---|---|---|---|---|
-| 2 | Alpine tundra and polar desert | Tundra | 13 | Tropical evergreen forest | Forest |
-| 3 | Wet tundra | Tundra | 14 | Tropical deciduous forest | Forest |
-| 4 | Boreal forest | Forest | 15 | Impervious surface | Urban |
-| 5 | Temperate coniferous forest | Forest | 16 | Urban turf lawn | Urban |
-| 6 | Temperate deciduous forest | Forest | 17 | C3 annual crop (wheat) | Crop |
-| 7 | Temperate broadleaved evergreen forest | Forest | 18 | C3 nitrogen-fixing annual crop (soybean) | Crop |
-| 8 | Short grassland | Grassland | 19 | C4 annual crop (maize) | Crop |
-| 9 | Tall grassland | Grassland | 20 | C3 perennial crop (fruit and nut trees) | Crop |
-| 10 | Mediterranean shrubland | Shrubland | 21 | C4 perennial crop (switchgrass) | Crop |
-| 11 | Xeric shrubland | Shrubland | 22 | Pasture | Grazing land |
-| 12 | Xeric woodland | Shrubland | 23 | Rangeland | Grazing land |
+| 2 | Alpine tundra and polar desert | Tundra | 14 | Xeric woodland | Shrubland |
+| 3 | Moist and wet tundra | Tundra | 15 | Tropical broadleaf evergreen forest | Forest |
+| 4 | Boreal needleleaf evergreen forest | Forest | 16 | Tropical broadleaf deciduous forest | Forest |
+| 5 | Boreal needleleaf deciduous forest (larch) | Forest | 17 | Impervious surface | Urban |
+| 6 | Temperate needleleaf evergreen forest | Forest | 18 | Urban turf lawn | Urban |
+| 7 | Temperate broadleaf deciduous forest | Forest | 19 | C3 annual crop (wheat) | Crop |
+| 8 | Temperate broadleaf evergreen forest | Forest | 20 | C3 nitrogen-fixing annual crop (soybean) | Crop |
+| 9 | C3 grassland | Grassland | 21 | C4 annual crop (maize) | Crop |
+| 10 | C4 grassland | Grassland | 22 | C3 perennial crop (fruit and nut trees) | Crop |
+| 11 | Mediterranean shrubland | Shrubland | 23 | C4 perennial crop (switchgrass) | Crop |
+| 12 | Xeric shrubland | Shrubland | 24 | C3 pasture | Grazing land |
+| 13 | Desert | Desert | 25 | C4 pasture | Grazing land |
 
-The land-cover map distinguishes more vegetation classes than community types; many classes, such as boreal woodlands, savannas, wetlands, floodplains, and mangroves, are represented as mosaics of community types with fixed fractions.
+Type 1 is ice, which has no vegetation. Natural types are numbered from the poles to the equator, followed by urban, crop, and pasture types. **Rangeland** is not a type of its own: it is grazed natural vegetation, or C3 or C4 grassland where forest was cleared for grazing.
+
+The land-cover map distinguishes more vegetation classes than community types; classes such as boreal woodlands, mixed temperate forests, savannas, and mixed C3/C4 grasslands are represented as mosaics of two community types with fixed fractions, while wetlands, floodplains, and mangroves use the parameters of the closest community type.
 
 Vegetation carbon is explicitly separated among structural components, allowing changes in vegetation allocation and structure to be represented through time.
 
@@ -165,12 +176,20 @@ Disturbances act on each ecosystem cohort, which carries its vegetation, soil, d
 
 - **Land-use change** moves area among natural, agricultural, and urban states, driven by agricultural expansion and conversion, urbanization, and abandonment.
 - **Timber harvest and clearcut** remove aboveground biomass from forests.
-- Both send the removed biomass to the atmosphere immediately, to **10-year and 100-year product pools** that decay over time, or to **slash** left on site, which enters soil organic matter.
-- **Fire** combusts fuels, emitting carbon and nitrogen to the atmosphere, and kills vegetation that it does not combust. Fire is driven by fuel availability, climate and weather, lightning, and human ignition and suppression.
-- Killed vegetation enters the **disturbance legacy pools** (standing dead, coarse woody debris, and fine litter), which decompose and transfer carbon and nitrogen to soil organic matter.
+- Both send the removed biomass to the atmosphere immediately, to **10-year and 100-year product pools** that decay over time, or to **slash** left on site, which enters the coarse woody debris and fine litter pools.
+- **Fire** combusts live and dead fuels, emitting carbon and nitrogen to the atmosphere, and kills part of the vegetation that it does not combust. Fire is driven by fuel availability and soil moisture, weather (temperature, humidity, and wind), lightning, and human ignition and suppression, which depend on population density and gross domestic product (GDP).
+- Slash and the aboveground vegetation killed by fire enter the **disturbance legacy pools** (standing dead, coarse woody debris, and fine litter), which decompose, release CO₂, and transfer carbon and nitrogen to soil organic matter.
 - After a disturbance, the stand **recovers**: vegetation regrows and its structure, productivity, and carbon and nitrogen balance develop toward the post-disturbance ecosystem state.
 
-The **fire module is under development** and is not yet part of the current model version.
+### Fire module
+
+GDSTEM now includes a **fire module** based on the process-based fire scheme of Li et al. (2012) and its implementation in the Community Land Model (CLM5), adapted to the cohorts and the carbon and nitrogen pools of GDSTEM. Each month, it computes for each cohort:
+
+- **Burned area**, from the number of ignitions, the availability and dryness of fuels, and the spread of fires. Crop fires are treated separately and follow a gridded calendar of crop burning.
+- **Combustion** of leaves, wood, standing dead, coarse woody debris, and fine litter, and the resulting carbon and nitrogen emissions.
+- **Mortality** of vegetation that is not combusted. Killed stems become standing dead wood, which later falls to coarse woody debris.
+
+The fire module is optional and is still being evaluated. It is switched off in the current standard global simulations.
 
 ---
 
@@ -184,10 +203,10 @@ Management processes include:
 - **Irrigation:** irrigated and rainfed crops are separate cohorts. Irrigated crops receive water to meet the soil-water deficit, net of rain and snowmelt, during their growing season.
 - **Nitrogen fertilization** of crops, pasture, and turf lawn
 - **Crop harvest**
-- **Grazing**, which removes a fraction of plant production
+- **Grazing** of pasture and rangeland, which removes a fraction of plant production and returns part of it as manure
 - **Turf mowing**
 
-**Pasture** and **rangeland** are represented as distinct managed grassland systems. Pasture represents more intensively managed grassland that can receive irrigation and fertilization and is grazed more intensively, whereas rangeland is represented without these management inputs.
+**Pasture** and **rangeland** are represented as distinct grazing systems. Pasture represents managed C3 or C4 grassland that can receive irrigation and fertilization and is grazed more intensively, whereas rangeland is grazed natural vegetation without these management inputs.
 
 Each crop category is represented by one crop: wheat for C3 annual crops, soybean for C3 nitrogen-fixing annual crops, maize for C4 annual crops, fruit and nut trees for C3 perennial crops, and switchgrass for C4 perennial crops.
 
@@ -232,14 +251,15 @@ GDSTEM uses spatially and temporally varying information describing environmenta
 
 - Climate
 - Atmospheric CO₂
-- Nitrogen deposition
+- Nitrogen deposition (oxidized and reduced)
 - Tropospheric ozone
 - Soil properties
 - Vegetation and community-type distributions
 - Land-use transitions
 - Crop calendars
 - Irrigation
-- Nitrogen fertilization
+- Nitrogen fertilization (ammonium and nitrate)
+- Lightning, population density, GDP, and crop fire timing (fire module)
 - Ecosystem-specific model parameters
 
 ### Major outputs
@@ -258,8 +278,9 @@ Major carbon-cycle outputs include:
 - Dead wood and litter carbon
 - Soil carbon
 - Crop harvest and product pools
+- Burned area and fire emissions (fire module)
 
-Nitrogen-cycle outputs include vegetation and soil nitrogen stocks and fluxes associated with nitrogen uptake, fixation, mineralization, leaching, and denitrification.
+Nitrogen-cycle outputs include vegetation and soil nitrogen stocks, fluxes associated with nitrogen uptake, fixation, mineralization, nitrification, denitrification, and leaching, and emissions of N₂O, NO, and N₂.
 
 Hydrological outputs include evapotranspiration and its components, soil moisture, drainage, and runoff.
 
@@ -279,7 +300,7 @@ NBP therefore provides a more complete measure of net ecosystem carbon exchange 
 
 GDSTEM is under active **development, calibration, and evaluation**.
 
-Current work includes calibration and benchmarking of the community types, continued improvement of ecosystem processes, and development of additional disturbance capabilities. A **wildfire module is under development**; wetlands and permafrost are planned.
+Current work includes calibration and benchmarking of the community types, continued improvement of ecosystem processes, and evaluation of the new **fire module**. Wetlands and permafrost are planned.
 
 A comprehensive GDSTEM model description and evaluation manuscript is currently in preparation.
 
