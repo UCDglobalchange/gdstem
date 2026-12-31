@@ -107,26 +107,42 @@ Individual models share some of these features, but few combine them. GDSTEM rea
 
 ## Vegetation representation
 
-GDSTEM represents major differences in vegetation physiology, structure, and ecosystem functioning using **community types**, which play the role of plant functional types (PFTs). Each community type has its own parameter set controlling processes including photosynthesis, respiration, carbon allocation, vegetation turnover, nitrogen cycling, and water use.
+GDSTEM represents major differences in vegetation physiology, structure, and ecosystem functioning using **plant functional types (PFTs)**, which are built from 25 **community types**. Each community type has its own parameter set controlling processes including photosynthesis, respiration, carbon allocation, vegetation turnover, nitrogen cycling, and water use.
 
-| Number | Community type | Group | Number | Community type | Group |
-|---|---|---|---|---|---|
-| 2 | Alpine tundra and polar desert | Tundra | 14 | Xeric woodland | Shrubland |
-| 3 | Moist and wet tundra | Tundra | 15 | Tropical broadleaf evergreen forest | Forest |
-| 4 | Boreal needleleaf evergreen forest | Forest | 16 | Tropical broadleaf deciduous forest | Forest |
-| 5 | Boreal needleleaf deciduous forest (larch) | Forest | 17 | Impervious surface | Urban |
-| 6 | Temperate needleleaf evergreen forest | Forest | 18 | Urban turf lawn | Urban |
-| 7 | Temperate broadleaf deciduous forest | Forest | 19 | C3 annual crop (wheat) | Crop |
-| 8 | Temperate broadleaf evergreen forest | Forest | 20 | C3 nitrogen-fixing annual crop (soybean) | Crop |
-| 9 | C3 grassland | Grassland | 21 | C4 annual crop (maize) | Crop |
-| 10 | C4 grassland | Grassland | 22 | C3 perennial crop (fruit and nut trees) | Crop |
-| 11 | Mediterranean shrubland | Shrubland | 23 | C4 perennial crop (switchgrass) | Crop |
-| 12 | Xeric shrubland | Shrubland | 24 | C3 pasture | Grazing land |
-| 13 | Desert | Desert | 25 | C4 pasture | Grazing land |
+Most PFTs are a single community type. **Mixed PFTs** combine two or three community types, each covering a fixed fraction of the area. In the table, **Type** is the community type number, and **Makeup** gives the community types of a mixed PFT and their share of the area. PFT numbers are those used in the land-cover maps and are not consecutive.
 
-Type 1 is ice, which has no vegetation. Natural types are numbered from the poles to the equator, followed by urban, crop, and pasture types. **Rangeland** is not a type of its own: it is grazed natural vegetation, or C3 or C4 grassland where forest was cleared for grazing.
+<style>
+.pft-table { font-size: 0.8em; }
+.pft-table th, .pft-table td { padding: 4px 8px; }
+.pft-table td:nth-child(4n) { white-space: nowrap; }
+.pft-table th:nth-child(5), .pft-table td:nth-child(5) { border-left: 2px solid #999; }
+</style>
 
-The land-cover map distinguishes more vegetation classes than community types; classes such as boreal woodlands, mixed temperate forests, savannas, and mixed C3/C4 grasslands are represented as mosaics of two community types with fixed fractions, while wetlands, floodplains, and mangroves use the parameters of the closest community type.
+| PFT | Name | Type | Makeup | PFT | Name | Type | Makeup |
+|:---:|---|:---:|---|:---:|---|:---:|---|
+| 1 | Ice | 1 |  | 29 | Tropical broadleaf deciduous forest | 16 |  |
+| 2 | Alpine tundra and polar desert | 2 |  | 30 | Tropical savanna | Mixed | 10&nbsp;(50%), 16&nbsp;(50%) |
+| 3 | Moist and wet tundra | 3 |  | 31 | Wet savanna | Mixed | 10&nbsp;(50%), 15&nbsp;(50%) |
+| 4 | Boreal needleleaf evergreen forest | 4 |  | 40 | Urban with boreal needleleaf evergreen trees | Mixed | 17&nbsp;(55%), 18&nbsp;(25%), 4&nbsp;(20%) |
+| 5 | Boreal needleleaf evergreen woodland | Mixed | 3&nbsp;(50%), 4&nbsp;(50%) | 41 | Urban with temperate needleleaf evergreen trees | Mixed | 17&nbsp;(55%), 18&nbsp;(25%), 6&nbsp;(20%) |
+| 6 | Boreal needleleaf deciduous forest (larch) | 5 |  | 42 | Urban with temperate broadleaf deciduous trees | Mixed | 17&nbsp;(55%), 18&nbsp;(25%), 7&nbsp;(20%) |
+| 7 | Boreal needleleaf deciduous woodland | Mixed | 3&nbsp;(50%), 5&nbsp;(50%) | 43 | Urban with temperate broadleaf evergreen trees | Mixed | 17&nbsp;(55%), 18&nbsp;(25%), 8&nbsp;(20%) |
+| 10 | Temperate needleleaf evergreen forest | 6 |  | 44 | Urban with xeric woodland trees | Mixed | 17&nbsp;(55%), 18&nbsp;(25%), 14&nbsp;(20%) |
+| 11 | Temperate broadleaf deciduous forest | 7 |  | 45 | Urban with tropical broadleaf evergreen trees | Mixed | 17&nbsp;(55%), 18&nbsp;(25%), 15&nbsp;(20%) |
+| 12 | Mixed temperate forest | Mixed | 6&nbsp;(50%), 7&nbsp;(50%) | 46 | Urban with tropical broadleaf deciduous trees | Mixed | 17&nbsp;(55%), 18&nbsp;(25%), 16&nbsp;(20%) |
+| 13 | Temperate broadleaf evergreen forest | 8 |  | 47 | Impervious surface | 17 |  |
+| 14 | Temperate savanna | Mixed | 7&nbsp;(50%), 9&nbsp;(50%) | 48 | Turf lawn | 18 |  |
+| 21 | C3 grassland | 9 |  | 50 | C3 annual crop (wheat) | 19 |  |
+| 22 | C4 grassland | 10 |  | 51 | C3 nitrogen-fixing annual crop (soybean) | 20 |  |
+| 23 | Mixed C3/C4 grassland | Mixed | 9&nbsp;(50%), 10&nbsp;(50%) | 52 | C4 annual crop (maize) | 21 |  |
+| 24 | Mediterranean shrubland | 11 |  | 53 | C3 perennial crop (fruit and nut trees) | 22 |  |
+| 25 | Xeric shrubland | 12 |  | 54 | C4 perennial crop (switchgrass) | 23 |  |
+| 26 | Desert | 13 |  | 60 | C3 pasture | 24 |  |
+| 27 | Xeric woodland | 14 |  | 61 | C4 pasture | 25 |  |
+| 28 | Tropical broadleaf evergreen forest | 15 |  |  | | |  |
+{: .pft-table}
+
+**Rangeland** is not a type of its own: it is grazed natural vegetation, or C3 or C4 grassland where forest was cleared for grazing.
 
 Vegetation carbon is explicitly separated among structural components, allowing changes in vegetation allocation and structure to be represented through time.
 
